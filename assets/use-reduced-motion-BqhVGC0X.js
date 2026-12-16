@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{f as t,ft as n,m as r,p as i}from"./index-BksBnMPF.js";var a=e(n(),1);function o(){!i.current&&t();let[e]=(0,a.useState)(r.current);return e}export{o as t};
