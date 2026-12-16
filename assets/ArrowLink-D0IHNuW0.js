@@ -1,1 +1,0 @@
-import{n as e,r as t}from"./index-CA805a66.js";var n=e();function r({to:e,children:r}){return(0,n.jsxs)(t,{className:`arrow-link`,to:e,children:[r,(0,n.jsx)(`svg`,{"aria-hidden":`true`,width:`18`,height:`18`,viewBox:`0 0 20 20`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`,children:(0,n.jsx)(`path`,{d:`M2 10h15m-6-6 6 6-6 6`})})]})}export{r as t};
