@@ -1,1 +1,0 @@
-import{i as e,n as t}from"./index-DezFVy8I.js";var n=t();function r({to:t,children:r}){return(0,n.jsxs)(e,{className:`arrow-link`,to:t,children:[r,(0,n.jsx)(`svg`,{"aria-hidden":`true`,width:`18`,height:`18`,viewBox:`0 0 20 20`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.5`,children:(0,n.jsx)(`path`,{d:`M2 10h15m-6-6 6 6-6 6`})})]})}export{r as t};
