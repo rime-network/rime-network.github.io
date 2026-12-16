@@ -1,0 +1,1 @@
+import{n as e}from"./index-BlJdAA1V.js";var t=e();function n({label:e,title:n,intro:r}){return(0,t.jsxs)(`header`,{className:`page-intro`,children:[(0,t.jsx)(`span`,{className:`eyebrow`,children:e}),(0,t.jsx)(`h1`,{children:n}),(0,t.jsx)(`p`,{children:r})]})}export{n as t};
