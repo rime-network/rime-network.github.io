@@ -1,1 +1,0 @@
-import{t as e}from"./ArrowLink-ByIsX1hN.js";import{ut as t}from"./index-BksBnMPF.js";var n=t();function r(){return(0,n.jsxs)(`div`,{className:`not-found`,children:[(0,n.jsx)(`h1`,{children:`404`}),(0,n.jsx)(`p`,{children:`Page not found.`}),(0,n.jsx)(e,{to:`/`,children:`Back to home`})]})}export{r as default};
