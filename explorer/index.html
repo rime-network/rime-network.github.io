@@ -7,15 +7,83 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050505" />
-    <meta name="description" content="Rime is a proof-of-work chain with two post-quantum signatures by default. Read the specification, run a node or enter a puzzle round." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rime.network/explorer" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://rime.network/llms.txt" />
+    <meta name="description" content="Real-time Rime testnet block explorer: horizontal PoW block timeline, 120s interval sparkline, 180-block Puzzle epoch progress, UTXO flow inspector, and global peer pulse." />
+    <meta name="keywords" content="Rime, post-quantum blockchain, quantum-resistant cryptocurrency, Rust blockchain, ML-DSA-65, SLH-DSA-128s, ML-KEM-768, RandomX, proof of work, UTXO" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rime.network/" />
-    <meta property="og:title" content="Rime" />
-    <meta property="og:description" content="Proof of work. Two post-quantum signatures by default." />
+    <meta property="og:site_name" content="Rime Network" />
+    <meta property="og:url" content="https://rime.network/explorer" />
+    <meta property="og:title" content="Rime Explorer · Live Post-Quantum PoW Blocks, UTXOs &amp; Peers" />
+    <meta property="og:description" content="Real-time Rime testnet block explorer: horizontal PoW block timeline, 120s interval sparkline, 180-block Puzzle epoch progress, UTXO flow inspector, and global peer pulse." />
     <meta property="og:image" content="https://rime.network/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@rime_network" />
-    <title>Rime · A quantum-resistant proof-of-work chain</title>
+    <meta name="twitter:title" content="Rime Explorer · Live Post-Quantum PoW Blocks, UTXOs &amp; Peers" />
+    <meta name="twitter:description" content="Real-time Rime testnet block explorer: horizontal PoW block timeline, 120s interval sparkline, 180-block Puzzle epoch progress, UTXO flow inspector, and global peer pulse." />
+    <meta name="twitter:image" content="https://rime.network/og.png" />
+    <title>Rime Explorer · Live Post-Quantum PoW Blocks, UTXOs &amp; Peers</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Rime Network",
+            "url": "https://rime.network",
+            "logo": "https://rime.network/favicon.svg",
+            "sameAs": [
+              "https://github.com/rime-network",
+              "https://github.com/rime-network/rime",
+              "https://x.com/rime_network"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Rime Node & Rime Wallet",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "macOS, Windows, Linux",
+            "softwareVersion": "0.3.3-t0r1",
+            "license": "https://opensource.org/licenses/MIT",
+            "url": "https://rime.network",
+            "downloadUrl": "https://github.com/rime-network/rime-wallet/releases",
+            "codeRepository": "https://github.com/rime-network/rime",
+            "programmingLanguage": "Rust",
+            "description": "Quantum-resistant proof-of-work UTXO blockchain and native cross-platform desktop wallet using ML-DSA-65, SLH-DSA-SHAKE-128s, ML-KEM-768, and RandomX v1."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is Rime quantum-resistant?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Rime eliminates elliptic curves in consensus from genesis. Default Vault UTXOs require both ML-DSA-65 (NIST FIPS 204 lattice) and SLH-DSA-SHAKE-128s (NIST FIPS 205 hash-based) signatures, and P2P connections use an anonymous hybrid X25519 + ML-KEM-768 handshake."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How large is a Rime post-quantum transaction?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A 1-in-2-out default Vault transaction is 13,456 bytes (13,267 B witness, 14,023 WU, ~1.18 TPS at 2,000,000 WU per 120-second block). Opt-in Standard ML-DSA-65 spends are 5,560 bytes (~2.72 TPS) with an unexposed SLH-DSA-128s emergency branch."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Rime have a premine or ICO?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Rime has zero premine and zero genesis issuance (261 of 268 genesis bytes are zero). All coins are mined via RandomX v1 CPU proof-of-work (98%) and the deterministic 180-block F0 Puzzle track (2%), capped at 21,000,000 RIME."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <script>
       (function(){try{var s=localStorage.getItem('rime-theme');var t=s==='light'||s==='dark'?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}})();
     </script>
@@ -25,5 +93,6 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript><main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.6"><h1>Rime Explorer · Live Testnet Telemetry</h1><p>Inspect live RandomX proof-of-work blocks, 120-second block intervals, 180-block F0 Puzzle epoch progress, dual post-quantum UTXO transactions, and trime1 addresses on testnet-t0r1.</p><p><a href="https://rime.network/">Back to Rime Network</a> · <a href="https://rime.network/llms.txt">llms.txt</a></p></main></noscript>
   </body>
 </html>

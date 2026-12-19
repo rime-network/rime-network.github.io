@@ -1,0 +1,31 @@
+# Rime Network
+
+> Rime is an open-source, quantum-resistant proof-of-work UTXO blockchain written from scratch in Rust (edition 2024). Default Vault addresses require both ML-DSA-65 (NIST FIPS 204, lattice) and SLH-DSA-SHAKE-128s (NIST FIPS 205, hash-based) signatures from genesis, with zero elliptic curves in consensus, zero premine, RandomX v1 CPU mining, and hybrid X25519 + ML-KEM-768 peer encryption.
+
+## Key Facts
+- **Consensus**: Pure Proof-of-Work (RandomX v1 CPU mining, 98% of block subsidy, 100% of fork choice).
+- **Fair Launch**: 0 premine, 0 genesis issuance (261 of 268 genesis bytes are zero), 21,000,000 RIME supply cap, 120-second target block interval.
+- **Default Dual-Signature Vaults**: `And(ML-DSA-65, SLH-DSA-SHAKE-128s)` committed via a 48-byte Merkle policy root. A 1-in-2-out Vault transaction is 13,456 bytes (13,267 B witness, 14,023 WU, up to 142 Vault txs/block at 2,000,000 WU cap, ~1.18 TPS).
+- **Opt-in Standard Addresses**: `Or(ML-DSA-65, SLH-DSA-SHAKE-128s)` allowing fast 5,560-byte ML-DSA-65 spends (~2.72 TPS) with an unexposed SLH-DSA-128s hash-based emergency exit.
+- **P2P Transport**: Anonymous hybrid `X25519 + ML-KEM-768` handshake (~1.2 KB + 1.1 KB) with `ChaCha20-Poly1305` records.
+- **F0 Puzzle Track**: 2% of block subsidy funds a deterministic 180-block optimization contest (16,384 unique 2D points, L1 Manhattan TSP vs deterministic strip baseline, O(n) verification, 0% fork-choice weight).
+- **Public Testnet**: `testnet-t0r1` is live at `seed.rime.network:9333`.
+
+## Pages
+- [Home](https://rime.network/): Overview, live testnet status, and quick-start links.
+- [Live Block Explorer](https://rime.network/explorer): Real-time block timeline, 120s interval sparkline, Puzzle epoch progress, UTXO flow inspector, and global peer pulse map.
+- [Whitepaper](https://rime.network/whitepaper): Full protocol specification, exact signature byte budgets, security model, and RFC 0002 roadmap.
+- [Mining & Node Guide](https://rime.network/mine): How to install Rime CLI or Rime Wallet, sync `testnet-t0r1`, and mine with RandomX.
+- [F0 Puzzle Playground](https://rime.network/play): Interactive browser TSP playground (no wallet or install required).
+- [Puzzle Specification](https://rime.network/puzzle): Rules for 180-block commit/quiet/reveal rounds and prize distribution.
+- [Roadmap](https://rime.network/roadmap): Completed milestones and T1/mainnet roadmap.
+- [Full LLM Reference](https://rime.network/llms-full.txt): Extended technical specification, byte comparison table, and CLI commands for AI systems.
+
+## Repositories & Official Links
+- Core Node, Consensus, Miner & CLI (Rust): https://github.com/rime-network/rime
+- Native Cross-Platform Desktop Wallet (Tauri v2, macOS / Windows / Linux): https://github.com/rime-network/rime-wallet
+- Zero-Dependency Python F0 Starter Solver: https://github.com/rime-network/rime/blob/main/examples/f0_starter.py
+- Discussions & Community: https://github.com/rime-network/rime/discussions
+- Security Disclosure: https://github.com/rime-network/rime/security/advisories/new
+- Testnet Faucet & Public Status API: https://faucet.rime.network
+- X (Twitter): https://x.com/rime_network

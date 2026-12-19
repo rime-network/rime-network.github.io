@@ -1,0 +1,61 @@
+# Rime Network — Full Technical Reference (llms-full.txt)
+
+Rime is a quantum-resistant proof-of-work (PoW) UTXO blockchain written from scratch in Rust (edition 2024, MSRV 1.89). Unlike chains that defer post-quantum migration, Rime eliminates elliptic curves in consensus from genesis and enforces dual-assumption signatures by default.
+
+## 1. Cryptographic Design & Exact Byte Budget
+
+Every UTXO output stores a fixed 48-byte Merkle policy root. Spending reveals only the executed leaf of a loop-free declarative policy tree. Encoding uses fixed-width little-endian integers (zero varints) and fixed 57-byte outputs so nodes bound witness size and verification cost statically.
+
+### 1-in-2-out Transaction Size Comparison (189 B base, 2,000,000 WU block cap, base x4 / witness x1)
+
+| Spend Path | Signature Scheme | Witness Size | Total Tx Size | Weight (WU) | Max Throughput |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| Bitcoin P2WPKH / Taproot (reference) | ECDSA / Schnorr (classical) | ~107 B | ~225 B | ~564 WU | ~7.00 TPS |
+| Rime Standard L0 (opt-in) | ML-DSA-65 (NIST FIPS 204) | 5,371 B | 5,560 B | 6,127 WU | 2.72 TPS |
+| Rime Standard L1 (emergency) | SLH-DSA-SHAKE-128s (NIST FIPS 205) | 7,998 B | 8,187 B | 8,754 WU | 1.90 TPS |
+| **Rime Vault Default** | **And(ML-DSA-65, SLH-DSA-SHAKE-128s)** | **13,267 B** | **13,456 B** | **14,023 WU** | **1.18 TPS** |
+
+### Why These Primitives
+- **Dual-signature default (`Vault`)**: Forgery requires breaking both module-lattice assumptions (ML-DSA-65: 1,952 B pk, 3,309 B sig) and SHA3/Keccak hash preimage resistance (SLH-DSA-SHAKE-128s: 32 B pk, 7,856 B sig).
+- **SLH-DSA-128s over 128f**: `128f` signatures are 17,088 B (2.2x larger). On-chain block space is stored forever by every node, while signing happens once locally.
+- **ML-DSA-44 excluded at genesis**: Defaults to security level 3 (`ML-DSA-65`), with level 5 (`ML-DSA-87`) also active.
+- **Single hash family**: Using SHAKE instances of SLH-DSA keeps consensus on Keccak/SHA3.
+- **Hybrid PQ P2P transport**: Anonymous `X25519 + ML-KEM-768` handshake (~1.2 KB + 1.1 KB) followed by `ChaCha20-Poly1305` encrypted framing.
+
+## 2. Consensus, Emission, and RFC 0002
+- **PoW Algorithm**: RandomX v1 (CPU-friendly, ASIC-resistant), LWMA per-block difficulty adjustment, 120-second target block interval.
+- **Fair Launch**: Zero premine, zero genesis issuance (261 of 268 genesis bytes are zero), 21,000,000 RIME cap.
+- **RFC 0002 Implemented**:
+  - Item 5: Height-based soft-fork activation engine (`WINDOW = 5,040`, `THRESHOLD = 4,536`, bits 8-31) supporting `LatticeSunset` and `StateSnapshot`.
+  - Item 6: Periodic state snapshot commitments (`aux type 1`) using 114 B sorted UTXO 1 MiB chunk Merkle roots.
+  - Item 7: Persisted atomic local `chainstate.dat` snapshots with SHA3-384 integrity tags for fast restarts and automatic rebuild on corruption.
+
+## 3. F0 Puzzle Track (Zero Fork-Choice Weight)
+- 2% of block subsidy funds a deterministic 180-block optimization contest (120 commit -> 20 quiet -> 40 reveal).
+- Chain derives a 48-byte seed expanded via `SHAKE256` into 16,384 unique 2D points on a 16-bit grid.
+- Solvers beat a deterministic L1 Manhattan Strip Baseline; nodes verify 32,768-byte solutions in O(n) time.
+- Prizes split 40% / 25% / 15% / 12% / 8% across top 5 valid solutions. Zero weight in PoW fork choice.
+- Interactive browser playground: https://rime.network/play
+- Zero-dependency Python 3 starter solver: https://github.com/rime-network/rime/blob/main/examples/f0_starter.py
+
+## 4. Quick Start Commands (Testnet `testnet-t0r1`)
+- Desktop Wallet (macOS Apple Silicon & Intel `.dmg`, Windows `.msi`/`.exe`, Linux `.AppImage`/`.deb`):
+  https://github.com/rime-network/rime-wallet/releases
+- CLI Binaries + `SHA256SUMS`:
+  https://github.com/rime-network/rime/releases
+- Create wallet and mine:
+  ```bash
+  rime new miner.wallet
+  rime node --peer seed.rime.network:9333 --mine miner.wallet
+  ```
+- Open local loopback web wallet:
+  ```bash
+  rime wallet
+  ```
+- Public Read-Only Explorer & Status API (`https://faucet.rime.network`):
+  - `GET /api/status`
+  - `GET /api/blocks?limit=15`
+  - `GET /api/block?height=<n>`
+  - `GET /api/tx?id=<96-hex-txid>`
+  - `GET /api/address?addr=<trime1...>`
+  - `GET /api/leaderboard`
