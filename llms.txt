@@ -29,3 +29,4 @@
 - Security Disclosure: https://github.com/rime-network/rime/security/advisories/new
 - Testnet Faucet & Public Status API: https://faucet.rime.network
 - X (Twitter): https://x.com/rime_network
+- Discord: https://discord.gg/rXW9MAfXR
