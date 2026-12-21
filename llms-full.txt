@@ -59,3 +59,13 @@ Every UTXO output stores a fixed 48-byte Merkle policy root. Spending reveals on
   - `GET /api/tx?id=<96-hex-txid>`
   - `GET /api/address?addr=<trime1...>`
   - `GET /api/leaderboard`
+
+
+## 5. Protocol Comparison (Rime vs. Bitcoin, Monero, Kaspa, QRL, Ethereum)
+- Full comparison table and trade-offs: https://github.com/rime-network/rime/blob/main/docs/comparison.md
+- Reproducible PQ benchmarks (`cargo run --release -p rime-core --example pq_bench`): https://github.com/rime-network/rime/blob/main/docs/benchmarks.md
+- Key differentiators:
+  - vs. Bitcoin / Kaspa: Dual stateless post-quantum signatures (ML-DSA-65 + SLH-DSA-128s) and hybrid ML-KEM-768 P2P transport live from genesis (trading down to 1.18-2.72 TPS due to 13.4 KB Vault txs).
+  - vs. Monero: Shares RandomX CPU-friendly fair-launch PoW, but prioritizes post-quantum UTXO spend security over classical elliptic-curve ring-signature privacy.
+  - vs. QRL: Uses stateless NIST SLH-DSA-128s + ML-DSA-65 (safe 24-word seed restores without stateful XMSS index hazards) with a zero-premine fair launch.
+  - vs. Ethereum: Minimal loop-free UTXO Merkle policies (zero VM/EVM surface) and PoW fair launch instead of PoS + premine.

@@ -25,6 +25,8 @@
 - Core Node, Consensus, Miner & CLI (Rust): https://github.com/rime-network/rime
 - Native Cross-Platform Desktop Wallet (Tauri v2, macOS / Windows / Linux): https://github.com/rime-network/rime-wallet
 - Zero-Dependency Python F0 Starter Solver: https://github.com/rime-network/rime/blob/main/examples/f0_starter.py
+- L1 Protocol Comparison (vs. Bitcoin, Monero, Kaspa, QRL, Ethereum): https://github.com/rime-network/rime/blob/main/docs/comparison.md
+- Reproducible PQ Benchmarks: https://github.com/rime-network/rime/blob/main/docs/benchmarks.md
 - Discussions & Community: https://github.com/rime-network/rime/discussions
 - Security Disclosure: https://github.com/rime-network/rime/security/advisories/new
 - Testnet Faucet & Public Status API: https://faucet.rime.network
