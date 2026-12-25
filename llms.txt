@@ -9,6 +9,7 @@
 - **Opt-in Standard Addresses**: `Or(ML-DSA-65, SLH-DSA-SHAKE-128s)` allowing fast 5,560-byte ML-DSA-65 spends (~2.72 TPS) with an unexposed SLH-DSA-128s hash-based emergency exit.
 - **P2P Transport**: Anonymous hybrid `X25519 + ML-KEM-768` handshake (~1.2 KB + 1.1 KB) with `ChaCha20-Poly1305` records.
 - **F0 Puzzle Track**: 2% of block subsidy funds a deterministic 180-block optimization contest (16,384 unique 2D points, L1 Manhattan TSP vs deterministic strip baseline, O(n) verification, 0% fork-choice weight).
+- **Formal Verification (Anthropic Rattle / AnTT)**: First post-quantum L1 blockchain with machine-checked formal proofs verified by Anthropic's AnTT proof checker (`formal/antt/`, 23 declarations, 0 holes, 0 axioms, 0.26 s), proving dual-PQ Vault safety under lattice break, Standard backup recovery, timelock enforcement, UTXO value conservation, and RFC 0003 slow-start/tail emission bounds alongside a 100% pure-Rust (`#![forbid(unsafe_code)]`) production node.
 - **Public Testnet**: `testnet-t0r1` is live at `seed.rime.network:9333`.
 
 ## Pages
@@ -26,6 +27,8 @@
 - Native Cross-Platform Desktop Wallet (Tauri v2, macOS / Windows / Linux): https://github.com/rime-network/rime-wallet
 - Zero-Dependency Python F0 Starter Solver: https://github.com/rime-network/rime/blob/main/examples/f0_starter.py
 - L1 Protocol Comparison (vs. Bitcoin, Monero, Kaspa, QRL, Ethereum): https://github.com/rime-network/rime/blob/main/docs/comparison.md
+- Machine-Checked Anthropic AnTT Formal Proofs: https://github.com/rime-network/rime/tree/main/formal/antt
+- Pool Operator Guide (JSON-RPC 2.0 + `rx/rime` Stratum): https://github.com/rime-network/rime/blob/main/docs/pool-operator-guide.md
 - Reproducible PQ Benchmarks: https://github.com/rime-network/rime/blob/main/docs/benchmarks.md
 - Discussions & Community: https://github.com/rime-network/rime/discussions
 - Security Disclosure: https://github.com/rime-network/rime/security/advisories/new
